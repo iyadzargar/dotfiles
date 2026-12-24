@@ -19,3 +19,30 @@ rex.action({
     end
   end,
 })
+
+-- Ask for a name when creating a session. Rex picks a random one otherwise.
+rex.action({
+  name = "new_named_session",
+  title = "New Named Session…",
+  run = function()
+    local name = rex.ui.input({ title = "Session name", confirm = "Create session" })
+    if name == nil then
+      return
+    end
+
+    local session, err = rex.call("session.create", {
+      label = name ~= "" and name or nil,
+      initial_windows = {
+        { layout = rex.layout.block({ flavor = "com.superlogical.terminal.shell" }) },
+      },
+    })
+    if not session then
+      rex.log("error", "new_named_session: " .. tostring(err))
+      return
+    end
+
+    rex.client.queue("session.select", { session_id = session.session_id })
+  end,
+})
+
+rex.bind("cmd+n", "new_named_session")
