@@ -8,6 +8,7 @@ local settings = {
   { "terminal.cursor.style", "block" },
   { "terminal.cursor.blink", "off" },
   { "terminal.cursor.force", true },
+  { "terminal.selection.copy_on_select", true },
 }
 
 rex.action({
